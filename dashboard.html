@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard — Little Hill Farm</title>
+  <meta name="description" content="Detailed weather conditions from the Tempest weather station at Little Hill Farm.">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <svg class="site-logo-icon"><use href="icons/weather-icons.svg#icon-farm"></use></svg>
+        <span class="site-logo-text">Little Hill Farm</span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html" class="active">Weather Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Dashboard -->
+  <main class="dashboard">
+    <div class="container">
+
+      <!-- Back link -->
+      <a href="index.html" class="back-link">
+        <svg style="width:16px;height:16px"><use href="icons/weather-icons.svg#icon-arrow-left"></use></svg>
+        Back to Home
+      </a>
+
+      <!-- Title bar -->
+      <div class="dashboard-header">
+        <h1 class="dashboard-title">Weather Dashboard</h1>
+        <div class="dashboard-meta" id="dash-updated">
+          <span class="status-dot status-dot--live"></span>
+          <span>Loading...</span>
+        </div>
+      </div>
+
+      <!-- Ride Safety Banner -->
+      <div id="ride-banner">
+        <div class="ride-banner" style="justify-content:center;">
+          <div class="skeleton skeleton-text" style="width:250px;height:20px;margin:0"></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid" id="dashboard-grid">
+        <!-- Skeleton cards while loading -->
+        <div class="card"><div class="skeleton skeleton-text" style="width:100px;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-value" style="width:80px;height:40px"></div></div>
+        <div class="card"><div class="skeleton skeleton-text" style="width:100px;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-value" style="width:80px;height:40px"></div></div>
+        <div class="card"><div class="skeleton skeleton-text" style="width:100px;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-value" style="width:80px;height:40px"></div></div>
+        <div class="card"><div class="skeleton skeleton-text" style="width:100px;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-value" style="width:80px;height:40px"></div></div>
+        <div class="card"><div class="skeleton skeleton-text" style="width:100px;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-value" style="width:80px;height:40px"></div></div>
+        <div class="card"><div class="skeleton skeleton-text" style="width:100px;height:16px;margin-bottom:16px"></div><div class="skeleton skeleton-value" style="width:80px;height:40px"></div></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Data from <strong>Tempest Weather Station</strong> at Little Hill Farm</p>
+      <p class="last-updated" id="footer-updated"></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/weather-utils.js"></script>
+  <script src="js/wetbulb.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>
