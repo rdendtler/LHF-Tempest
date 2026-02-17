@@ -1,0 +1,120 @@
+/* ==========================================
+   Main Page Styles
+   ========================================== */
+
+/* --- Hero Section --- */
+.hero {
+  padding: var(--space-10) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    var(--color-cream) 0%,
+    var(--color-linen) 50%,
+    rgba(122, 139, 111, 0.08) 100%
+  );
+  z-index: -1;
+}
+
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-subtitle {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-sage);
+  margin-bottom: var(--space-3);
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  font-weight: var(--weight-bold);
+  color: var(--color-bark);
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.hero-tagline {
+  font-size: var(--text-lg);
+  color: var(--color-wood);
+  margin-bottom: var(--space-8);
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- Ride Indicator (hero placement) --- */
+.hero-ride-indicator {
+  max-width: 600px;
+  margin: 0 auto var(--space-9);
+}
+
+/* --- Current Conditions --- */
+.conditions-section {
+  padding: var(--space-9) 0 var(--space-10);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-7);
+}
+
+.section-title {
+  font-size: var(--text-2xl);
+  color: var(--color-bark);
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.conditions-grid .card {
+  text-align: center;
+}
+
+.conditions-grid .card-icon {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-row {
+  text-align: center;
+  margin-top: var(--space-7);
+}
+
+/* --- Responsive --- */
+@media (min-width: 640px) {
+  .conditions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .conditions-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero {
+    padding: var(--space-10) 0 calc(var(--space-10) + var(--space-4));
+  }
+
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}

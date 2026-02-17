@@ -1,0 +1,352 @@
+/* ==========================================
+   Shared Components
+   ========================================== */
+
+/* --- Header / Navigation --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253, 252, 250, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-linen);
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-bark);
+}
+
+.site-logo-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--color-forest);
+}
+
+.site-logo-text {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.site-nav a {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-wood);
+  padding: var(--space-2) 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  color: var(--color-bark);
+}
+
+.site-nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-forest);
+  border-radius: 1px;
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--color-warm-white);
+  border: 1px solid var(--color-linen);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--color-wood);
+  margin-bottom: var(--space-3);
+}
+
+.card-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-wood);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+}
+
+.card-value {
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-bark);
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.card-value .unit {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  color: var(--color-wood);
+}
+
+.card-detail {
+  font-size: var(--text-sm);
+  color: var(--color-wood-light);
+}
+
+/* --- Ride Safety Indicator --- */
+.ride-indicator {
+  border-radius: var(--radius-xl);
+  padding: var(--space-7);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  transition: all var(--transition-base);
+}
+
+.ride-indicator--safe {
+  background: var(--color-safe-bg);
+  border: 2px solid var(--color-safe-border);
+}
+
+.ride-indicator--caution {
+  background: var(--color-caution-bg);
+  border: 2px solid var(--color-caution-border);
+}
+
+.ride-indicator--danger {
+  background: var(--color-danger-bg);
+  border: 2px solid var(--color-danger-border);
+  animation: pulseGlow 2s infinite;
+}
+
+.ride-indicator-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.ride-indicator--safe .ride-indicator-icon { color: var(--color-safe); }
+.ride-indicator--caution .ride-indicator-icon { color: var(--color-caution); }
+.ride-indicator--danger .ride-indicator-icon { color: var(--color-danger); }
+
+.ride-indicator-content {
+  flex: 1;
+}
+
+.ride-indicator-label {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  margin-bottom: var(--space-1);
+}
+
+.ride-indicator--safe .ride-indicator-label { color: var(--color-safe); }
+.ride-indicator--caution .ride-indicator-label { color: var(--color-caution); }
+.ride-indicator--danger .ride-indicator-label { color: var(--color-danger); }
+
+.ride-indicator-message {
+  font-size: var(--text-sm);
+  color: var(--color-charcoal);
+  line-height: 1.5;
+}
+
+.ride-indicator-temp {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ride-indicator-temp-value {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+.ride-indicator--safe .ride-indicator-temp-value { color: var(--color-safe); }
+.ride-indicator--caution .ride-indicator-temp-value { color: var(--color-caution); }
+.ride-indicator--danger .ride-indicator-temp-value { color: var(--color-danger); }
+
+.ride-indicator-temp-label {
+  font-size: var(--text-xs);
+  color: var(--color-wood);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: var(--space-1);
+}
+
+/* Compact ride banner (for dashboard) */
+.ride-banner {
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+}
+
+.ride-banner--safe {
+  background: var(--color-safe-bg);
+  border: 1px solid var(--color-safe-border);
+}
+
+.ride-banner--caution {
+  background: var(--color-caution-bg);
+  border: 1px solid var(--color-caution-border);
+}
+
+.ride-banner--danger {
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  animation: pulseGlow 2s infinite;
+}
+
+.ride-banner-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.ride-banner--safe .ride-banner-icon { color: var(--color-safe); }
+.ride-banner--caution .ride-banner-icon { color: var(--color-caution); }
+.ride-banner--danger .ride-banner-icon { color: var(--color-danger); }
+
+.ride-banner-text {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  flex: 1;
+}
+
+.ride-banner--safe .ride-banner-text { color: var(--color-safe); }
+.ride-banner--caution .ride-banner-text { color: var(--color-caution); }
+.ride-banner--danger .ride-banner-text { color: var(--color-danger); }
+
+.ride-banner-detail {
+  font-size: var(--text-sm);
+  color: var(--color-wood);
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-forest);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--color-sage);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-forest);
+  border: 1px solid var(--color-tan);
+}
+
+.btn-secondary:hover {
+  background: var(--color-linen);
+  border-color: var(--color-wood);
+}
+
+/* --- Footer --- */
+.site-footer {
+  border-top: 1px solid var(--color-linen);
+  padding: var(--space-7) 0;
+  margin-top: var(--space-10);
+  text-align: center;
+}
+
+.site-footer p {
+  font-size: var(--text-sm);
+  color: var(--color-wood-light);
+}
+
+.site-footer .last-updated {
+  font-size: var(--text-xs);
+  color: var(--color-tan);
+  margin-top: var(--space-2);
+}
+
+/* --- Error / Loading States --- */
+.error-message {
+  text-align: center;
+  padding: var(--space-9);
+  color: var(--color-wood);
+}
+
+.error-message h3 {
+  color: var(--color-wood);
+  margin-bottom: var(--space-3);
+}
+
+.error-message .btn {
+  margin-top: var(--space-4);
+}
+
+/* --- Status dot --- */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: var(--space-2);
+}
+
+.status-dot--live {
+  background: var(--color-safe);
+  animation: pulse 2s infinite;
+}
+
+.status-dot--stale {
+  background: var(--color-caution);
+}
+
+.status-dot--error {
+  background: var(--color-danger);
+}
