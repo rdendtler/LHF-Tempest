@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Little Hill Farm</title>
-  <meta name="description" content="Little Hill Farm - Current weather conditions and ride safety from our Tempest weather station.">
+  <title>Little Hill Farm — Private Boutique Hunter/Jumper Boarding</title>
+  <meta name="description" content="Little Hill Farm is a private boutique hunter/jumper boarding facility offering personalized care, quality training, and a safe, relaxed environment for horse and rider.">
 
-  <!-- Styles -->
+  <!-- Fonts -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/homepage.css">
 
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
 </head>
 <body>
-
-  <!-- SVG Icons (hidden) -->
-  <div style="display:none" id="svg-icons"></div>
 
   <!-- Header -->
   <header class="site-header">
@@ -27,97 +24,309 @@
         <svg class="site-logo-icon"><use href="icons/weather-icons.svg#icon-farm"></use></svg>
         <span class="site-logo-text">Little Hill Farm</span>
       </a>
-      <nav class="site-nav">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
         <a href="index.html" class="active">Home</a>
-        <a href="dashboard.html">Weather Dashboard</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#property">Property</a>
+        <a href="#gallery">Gallery</a>
+        <a href="weather.html">Current Weather</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-content fade-in">
-        <p class="hero-subtitle">Welcome to</p>
-        <h1 class="hero-title">Little Hill Farm</h1>
-        <p class="hero-tagline">Live weather conditions from our Tempest station</p>
-      </div>
+  <!-- Ride Safety Indicator (small floating badge) -->
+  <a href="weather.html" class="ride-safety-badge" id="ride-safety-badge" title="Current ride safety status">
+    <span class="ride-safety-badge-dot" id="ride-badge-dot"></span>
+    <span class="ride-safety-badge-label" id="ride-badge-label">Checking...</span>
+  </a>
 
-      <!-- Ride Safety Indicator -->
-      <div class="hero-ride-indicator fade-in-up delay-2" id="ride-indicator">
-        <!-- Populated by JS -->
-        <div class="ride-indicator" style="justify-content:center; padding: var(--space-6);">
-          <div class="skeleton skeleton-text" style="width:200px;height:24px;margin:0 auto"></div>
+  <!-- Hero Section -->
+  <section class="hp-hero" id="about">
+    <div class="container">
+      <div class="hp-hero-grid">
+        <div class="hp-hero-content fade-in">
+          <p class="hp-hero-eyebrow">Private Boutique Hunter/Jumper Boarding</p>
+          <h1 class="hp-hero-title">About Our Farm</h1>
+          <p class="hp-hero-text">
+            Little Hill Farm is a private, boutique hunter/jumper boarding facility where quality care and a relaxed atmosphere come first. Nestled on beautiful acreage, our small barn offers personalized attention for every horse and rider.
+          </p>
+          <p class="hp-hero-text">
+            With the owner living on-site and a commitment to a low-drama, supportive culture, Little Hill Farm provides the ideal environment for horses to thrive and riders to grow.
+          </p>
+          <div class="hp-hero-actions">
+            <a href="#contact" class="btn btn-primary">Schedule a Visit</a>
+            <a href="#services" class="btn btn-secondary">Our Services</a>
+          </div>
+        </div>
+        <div class="hp-hero-image fade-in-up delay-2">
+          <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600&h=500&fit=crop&crop=center" alt="Horse in pasture at Little Hill Farm" loading="lazy">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Current Conditions -->
-  <section class="conditions-section">
+  <!-- Photo Strip: A Quiet Place to Ride -->
+  <section class="hp-photo-strip">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title">Current Conditions</h2>
-        <div class="dashboard-meta" id="last-updated">
-          <span class="status-dot status-dot--live"></span>
-          <span>Loading...</span>
+      <h2 class="hp-section-heading fade-in">A Quiet Place to Ride</h2>
+      <div class="hp-photo-grid fade-in-up delay-1">
+        <div class="hp-photo-item">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=300&fit=crop&crop=center" alt="Horse barn exterior" loading="lazy">
+        </div>
+        <div class="hp-photo-item">
+          <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?w=400&h=300&fit=crop&crop=center" alt="Rider on horseback in arena" loading="lazy">
+        </div>
+        <div class="hp-photo-item">
+          <img src="https://images.unsplash.com/photo-1566251037378-5e04e3bec343?w=400&h=300&fit=crop&crop=center" alt="Horse in pasture" loading="lazy">
+        </div>
+        <div class="hp-photo-item">
+          <img src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=400&h=300&fit=crop&crop=center" alt="Horse arena at sunset" loading="lazy">
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="conditions-grid" id="conditions-grid">
-        <!-- Temperature -->
-        <div class="card fade-in-up delay-1">
-          <svg class="card-icon"><use href="icons/weather-icons.svg#icon-temp"></use></svg>
-          <div class="card-label">Temperature</div>
-          <div class="card-value"><span class="skeleton skeleton-value"></span></div>
-          <div class="card-detail">&nbsp;</div>
+  <!-- Services Section -->
+  <section class="hp-services" id="services">
+    <div class="container">
+      <h2 class="hp-section-heading fade-in">Our Services</h2>
+      <p class="hp-section-subheading fade-in delay-1">Everything your horse needs under one roof</p>
+      <div class="hp-services-grid">
+        <div class="hp-service-card fade-in-up delay-1">
+          <div class="hp-service-image">
+            <img src="https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?w=400&h=280&fit=crop&crop=center" alt="Horse in stall - Boarding services" loading="lazy">
+          </div>
+          <div class="hp-service-content">
+            <h3>Boarding</h3>
+            <p>Full-care boarding with individual attention, daily turnout, and premium feed programs tailored to your horse's needs.</p>
+            <a href="#contact" class="hp-service-link">Learn More &rarr;</a>
+          </div>
         </div>
-        <!-- Humidity -->
-        <div class="card fade-in-up delay-2">
-          <svg class="card-icon"><use href="icons/weather-icons.svg#icon-humidity"></use></svg>
-          <div class="card-label">Humidity</div>
-          <div class="card-value"><span class="skeleton skeleton-value"></span></div>
-          <div class="card-detail">&nbsp;</div>
+        <div class="hp-service-card fade-in-up delay-2">
+          <div class="hp-service-image">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=280&fit=crop&crop=center" alt="Hunter jumper training" loading="lazy">
+          </div>
+          <div class="hp-service-content">
+            <h3>Hunter/Jumper Training</h3>
+            <p>Expert instruction for all levels, from beginner to advanced, with a focus on developing confident, capable partnerships.</p>
+            <a href="#contact" class="hp-service-link">Learn More &rarr;</a>
+          </div>
         </div>
-        <!-- Wind -->
-        <div class="card fade-in-up delay-3">
-          <svg class="card-icon"><use href="icons/weather-icons.svg#icon-wind"></use></svg>
-          <div class="card-label">Wind</div>
-          <div class="card-value"><span class="skeleton skeleton-value"></span></div>
-          <div class="card-detail">&nbsp;</div>
-        </div>
-        <!-- Rain -->
-        <div class="card fade-in-up delay-4">
-          <svg class="card-icon"><use href="icons/weather-icons.svg#icon-rain"></use></svg>
-          <div class="card-label">Rain Today</div>
-          <div class="card-value"><span class="skeleton skeleton-value"></span></div>
-          <div class="card-detail">&nbsp;</div>
+        <div class="hp-service-card fade-in-up delay-3">
+          <div class="hp-service-image">
+            <img src="https://images.unsplash.com/photo-1534791193851-53e7b0c36e1d?w=400&h=280&fit=crop&crop=center" alt="Horse for sale" loading="lazy">
+          </div>
+          <div class="hp-service-content">
+            <h3>Equine Sales</h3>
+            <p>Carefully selected hunters and jumpers available for sale. We help match the right horse with the right rider.</p>
+            <a href="#contact" class="hp-service-link">Learn More &rarr;</a>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="cta-row fade-in delay-5">
-        <a href="dashboard.html" class="btn btn-primary">
-          View Full Dashboard
-          <svg style="width:16px;height:16px"><use href="icons/weather-icons.svg#icon-arrow-right"></use></svg>
-        </a>
+  <!-- Quality Features Section -->
+  <section class="hp-features">
+    <div class="container">
+      <div class="hp-features-grid">
+        <div class="hp-features-content fade-in">
+          <h2 class="hp-section-heading hp-section-heading--left">Safe. Relaxed. Quality-Focused.</h2>
+          <p class="hp-features-intro">We believe the best results come from a calm, well-managed environment where horses and riders feel at home.</p>
+          <ul class="hp-checklist">
+            <li>
+              <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+              <span>Owner lives on-site with 24/7 oversight</span>
+            </li>
+            <li>
+              <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+              <span>Low-drama, supportive barn culture</span>
+            </li>
+            <li>
+              <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+              <span>Small barn with personalized attention</span>
+            </li>
+            <li>
+              <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+              <span>Premium feed &amp; individualized care plans</span>
+            </li>
+            <li>
+              <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+              <span>Experienced, professional management</span>
+            </li>
+          </ul>
+        </div>
+        <div class="hp-features-image fade-in-up delay-2">
+          <img src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?w=560&h=420&fit=crop&crop=center" alt="Horse and rider partnership" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Training Spotlight Section -->
+  <section class="hp-spotlight">
+    <div class="container">
+      <div class="hp-spotlight-grid">
+        <div class="hp-spotlight-image fade-in-up">
+          <img src="https://images.unsplash.com/photo-1609688202498-1084559a9498?w=560&h=400&fit=crop&crop=center" alt="Hunter jumper training session" loading="lazy">
+        </div>
+        <div class="hp-spotlight-content fade-in delay-1">
+          <p class="hp-hero-eyebrow">Featured</p>
+          <h2 class="hp-section-heading hp-section-heading--left">Hunter/Jumper Training</h2>
+          <p>Our training program builds confident riders and well-rounded horses through a methodical, positive approach. Whether you're preparing for the show ring or simply want to improve your skills, we tailor our lessons to meet your goals.</p>
+          <a href="#contact" class="btn btn-primary" style="margin-top: var(--space-5);">View More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Property Section -->
+  <section class="hp-property" id="property">
+    <div class="container">
+      <h2 class="hp-section-heading fade-in">The Property</h2>
+      <p class="hp-section-subheading fade-in delay-1">Designed for the well-being of horse and rider</p>
+      <div class="hp-property-grid fade-in-up delay-2">
+        <div class="hp-property-feature">
+          <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+          <div>
+            <strong>6-Stall Private Barn</strong>
+            <p>Spacious, well-ventilated stalls with rubber matting and quality bedding</p>
+          </div>
+        </div>
+        <div class="hp-property-feature">
+          <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+          <div>
+            <strong>Large Individual Pasture Turnout</strong>
+            <p>Daily individual turnout on lush, well-maintained pastures</p>
+          </div>
+        </div>
+        <div class="hp-property-feature">
+          <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+          <div>
+            <strong>Hunter/Jumper Arena</strong>
+            <p>Well-maintained riding arena with quality footing for all-weather use</p>
+          </div>
+        </div>
+        <div class="hp-property-feature">
+          <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+          <div>
+            <strong>On-Site Weather Station</strong>
+            <p>Live conditions and ride safety monitoring via our <a href="weather.html">Tempest weather station</a></p>
+          </div>
+        </div>
+        <div class="hp-property-feature">
+          <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+          <div>
+            <strong>Tack Room &amp; Wash Stall</strong>
+            <p>Secure, climate-controlled tack room and well-equipped wash stall</p>
+          </div>
+        </div>
+        <div class="hp-property-feature">
+          <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+          <div>
+            <strong>Beautiful Grounds</strong>
+            <p>Scenic property with mature trees and well-kept landscaping</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="hp-gallery" id="gallery">
+    <div class="container">
+      <h2 class="hp-section-heading fade-in">Gallery</h2>
+      <div class="hp-gallery-grid fade-in-up delay-1">
+        <div class="hp-gallery-item hp-gallery-item--wide">
+          <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=800&h=400&fit=crop&crop=center" alt="Horses in pasture" loading="lazy">
+        </div>
+        <div class="hp-gallery-item">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop&crop=center" alt="Barn exterior" loading="lazy">
+        </div>
+        <div class="hp-gallery-item">
+          <img src="https://images.unsplash.com/photo-1508974239320-0a029497e820?w=400&h=400&fit=crop&crop=center" alt="Riding lesson" loading="lazy">
+        </div>
+        <div class="hp-gallery-item">
+          <img src="https://images.unsplash.com/photo-1551884831-bbf3cdc6469e?w=400&h=400&fit=crop&crop=center" alt="Horse portrait" loading="lazy">
+        </div>
+        <div class="hp-gallery-item hp-gallery-item--wide">
+          <img src="https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=800&h=400&fit=crop&crop=center" alt="Arena at sunset" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section: Come Visit -->
+  <section class="hp-cta" id="contact">
+    <div class="container">
+      <div class="hp-cta-card fade-in">
+        <h2>Come Visit the Farm</h2>
+        <p>We'd love to show you around Little Hill Farm. Schedule a visit to see our facility, meet the horses, and learn how we can be the right home for your equine partner.</p>
+        <div class="hp-cta-features">
+          <div class="hp-cta-feature">
+            <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+            <span>Tour the barn &amp; property</span>
+          </div>
+          <div class="hp-cta-feature">
+            <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+            <span>Meet the team</span>
+          </div>
+          <div class="hp-cta-feature">
+            <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+            <span>Discuss your horse's needs</span>
+          </div>
+          <div class="hp-cta-feature">
+            <svg class="hp-check-icon"><use href="icons/weather-icons.svg#icon-check"></use></svg>
+            <span>No pressure, just a conversation</span>
+          </div>
+        </div>
+        <a href="mailto:info@littlehillfarm.com" class="btn btn-primary btn-lg">Schedule a Visit</a>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="hp-footer">
     <div class="container">
-      <p>Data from <strong>Tempest Weather Station</strong> at Little Hill Farm</p>
-      <p class="last-updated" id="footer-updated"></p>
+      <div class="hp-footer-grid">
+        <div class="hp-footer-brand">
+          <a href="index.html" class="site-logo">
+            <svg class="site-logo-icon"><use href="icons/weather-icons.svg#icon-farm"></use></svg>
+            <span class="site-logo-text">Little Hill Farm</span>
+          </a>
+          <p>Private Boutique Hunter/Jumper Boarding</p>
+        </div>
+        <div class="hp-footer-links">
+          <h4>Quick Links</h4>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#property">Property</a>
+          <a href="#gallery">Gallery</a>
+        </div>
+        <div class="hp-footer-links">
+          <h4>Resources</h4>
+          <a href="weather.html">Current Weather</a>
+          <a href="dashboard.html">Weather Dashboard</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+      </div>
+      <div class="hp-footer-bottom">
+        <p>&copy; 2026 Little Hill Farm. All rights reserved.</p>
+      </div>
     </div>
   </footer>
 
-  <!-- Scripts (order matters: config → utils → wetbulb → api → page) -->
+  <!-- Scripts: weather API for ride safety badge -->
   <script src="js/config.js"></script>
   <script src="js/weather-utils.js"></script>
   <script src="js/wetbulb.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/index.js"></script>
+  <script src="js/homepage.js"></script>
 
 </body>
 </html>
